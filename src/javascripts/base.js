@@ -14,13 +14,6 @@ $(function() {
   let sprayTimer = null;
   let sprayQueue = [];
 
-  function clampToCanvas(pos) {
-    return {
-      x: Math.max(0, Math.min(canvas.width - 1, pos.x)),
-      y: Math.max(0, Math.min(canvas.height - 1, pos.y))
-    };
-  }
-
   function stampSpray(x, y) {
     const dots = tool.sprayDots(x, y, tool.size);
     if (!dots.length) return;
@@ -63,7 +56,7 @@ $(function() {
       sprayTimer = null;
     }
     sprayActive = true;
-    sprayPos = clampToCanvas(pos);
+    sprayPos = pos;
     stampSpray(sprayPos.x, sprayPos.y);
     sprayTimer = setInterval(() => {
       if (!sprayActive || !sprayPos) return;
@@ -148,7 +141,7 @@ $(function() {
 
       if (tool.color === 'spray') {
         if (sprayActive) {
-          sprayPos = clampToCanvas(pos);
+          sprayPos = pos;
           stampSpray(sprayPos.x, sprayPos.y);
         }
         return;
